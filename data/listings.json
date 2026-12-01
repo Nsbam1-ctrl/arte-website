@@ -210,48 +210,6 @@
   "thumb": "https://static.shared.propertyfinder.ae/media/images/listing/KDGFKBXKR6N0HEB2725BQ6F0H0/c1d9ff2b-7bd2-4b83-bea2-69acb268b350/668x452.jpg"
  },
  {
-  "slug": "jebel-ali-village-3-bed-townhouse-rent",
-  "pf_id": "175552295",
-  "source": "propertyfinder",
-  "status": "rent",
-  "stage": "ready",
-  "title": "Three-bedroom townhouse with private pool",
-  "building": "Jebel Ali Village Townhouses",
-  "area": "Jebel Ali Village",
-  "area_slug": "",
-  "type": "Townhouse",
-  "beds": 3,
-  "baths": 4,
-  "sqft": 2562,
-  "price": 285000,
-  "furnished": false,
-  "highlights": [
-   "Massive layout",
-   "Private pool",
-   "Vacant now"
-  ],
-  "amenities": [
-   "Balcony",
-   "Barbecue Area",
-   "Built in Wardrobes",
-   "Central A/C",
-   "Covered Parking",
-   "Kitchen Appliances",
-   "Maids Room",
-   "Private Garden",
-   "Pets Allowed",
-   "Shared Pool"
-  ],
-  "summary": "A spacious 2,562 sq ft three-bedroom townhouse in Jebel Ali Village with a maid's room, private pool, large open-plan living and dining area, and room outside for the family.",
-  "permit": "",
-  "images": [
-   "https://static.shared.propertyfinder.ae/media/images/listing/VD3HSG165S5W5XYXD17QRHA7Z0/d4cbe983-bc05-4b51-a773-307268464c19/1312x894.jpg",
-   "https://static.shared.propertyfinder.ae/media/images/listing/VD3HSG165S5W5XYXD17QRHA7Z0/aa996208-baab-44a5-88df-a1b6a619078c/1312x894.jpg",
-   "https://static.shared.propertyfinder.ae/media/images/listing/VD3HSG165S5W5XYXD17QRHA7Z0/ccc6cbd1-4e1d-4c89-bcb0-d7eb46eb57d3/1312x894.jpg"
-  ],
-  "thumb": "https://static.shared.propertyfinder.ae/media/images/listing/VD3HSG165S5W5XYXD17QRHA7Z0/d4cbe983-bc05-4b51-a773-307268464c19/668x452.jpg"
- },
- {
   "slug": "levana-residence-2-bed-rent",
   "pf_id": "175552171",
   "source": "propertyfinder",
@@ -336,48 +294,6 @@
   "thumb": "https://static.shared.propertyfinder.ae/media/images/listing/SBW554Z5YFVYPP46WCSCYGR3X4/2e63d916-845b-467b-8b0d-f36a1b1a93c8/668x452.jpg"
  },
  {
-  "slug": "avenue-residence-4-2-bed-rent",
-  "pf_id": "175552663",
-  "source": "propertyfinder",
-  "status": "rent",
-  "stage": "ready",
-  "title": "Family two-bedroom with maid's room",
-  "building": "Avenue Residence 4",
-  "area": "Al Furjan",
-  "area_slug": "",
-  "type": "Apartment",
-  "beds": 2,
-  "baths": 3,
-  "sqft": 1471,
-  "price": 125000,
-  "furnished": false,
-  "highlights": [
-   "Family layout",
-   "Maid's room with en-suite",
-   "Two parking spaces"
-  ],
-  "amenities": [
-   "Balcony",
-   "Barbecue Area",
-   "Built in Wardrobes",
-   "Central A/C",
-   "Covered Parking",
-   "Kitchen Appliances",
-   "Maids Room",
-   "Shared Pool",
-   "Security",
-   "Concierge"
-  ],
-  "summary": "A 1,471 sq ft two-bedroom in Avenue Residence 4, Al Furjan, with a maid's room and en-suite, a powder room, a bright living and dining area and two parking spaces.",
-  "permit": "",
-  "images": [
-   "https://static.shared.propertyfinder.ae/media/images/listing/G85YS6S90RPJ87R1NZ3464HX5R/968c6cb4-cf29-4af2-ac4a-c7bcfc7ed1c6/1312x894.jpg",
-   "https://static.shared.propertyfinder.ae/media/images/listing/G85YS6S90RPJ87R1NZ3464HX5R/9f27ab0b-1a09-4c10-8ba3-d182546ccee3/1312x894.jpg",
-   "https://static.shared.propertyfinder.ae/media/images/listing/G85YS6S90RPJ87R1NZ3464HX5R/761f2854-70e3-4d4c-92b9-f151deeecc5e/1312x894.jpg"
-  ],
-  "thumb": "https://static.shared.propertyfinder.ae/media/images/listing/G85YS6S90RPJ87R1NZ3464HX5R/968c6cb4-cf29-4af2-ac4a-c7bcfc7ed1c6/668x452.jpg"
- },
- {
   "slug": "15-northside-2-bed-rent",
   "pf_id": "175555892",
   "source": "propertyfinder",
@@ -460,6 +376,48 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/862S9K3N8VVG11M0N134JTWAJ0/fe305862-2e65-4671-96cc-785c0c9217b4/1312x894.jpg"
   ],
   "thumb": "https://static.shared.propertyfinder.ae/media/images/listing/862S9K3N8VVG11M0N134JTWAJ0/4049ed24-9a94-4803-bd64-a6a3a8a09349/668x452.jpg"
+ },
+ {
+  "slug": "jebel-ali-village-townhouses-3-bed-rent-180932019",
+  "pf_id": "180932019",
+  "source": "propertyfinder",
+  "status": "rent",
+  "stage": "ready",
+  "title": "Three-bedroom townhouse in Jebel Ali Village Townhouses",
+  "building": "Jebel Ali Village Townhouses",
+  "area": "Jebel Ali Village",
+  "area_slug": "",
+  "type": "Townhouse",
+  "beds": 3,
+  "baths": 4,
+  "sqft": 2562,
+  "price": 285000,
+  "furnished": false,
+  "highlights": [
+   "Massive Layout",
+   "Vacant Now",
+   "Private Pool"
+  ],
+  "amenities": [
+   "Balcony",
+   "Barbecue Area",
+   "Built in Wardrobes",
+   "Central A/C",
+   "Covered Parking",
+   "Kitchen Appliances",
+   "Maids Room",
+   "Private Garden",
+   "Pets Allowed",
+   "Shared Pool"
+  ],
+  "summary": "A spacious 3-bedroom townhouse for rent in Jebel Ali Village – Townhouses Phase 2. Spanning 2,562 sq. ft., this modern family home offers thoughtful design, elegant interiors, and generous outdoor space — perfect for families seeking comfort and convenience in a well-connected residential community.",
+  "permit": "",
+  "images": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/8QWBHM6DEP2EFJ7QXR1DH7B3EG/2ed0e94c-ed51-41ce-b9b9-f53338e4bbb8/1312x894.jpg",
+   "https://static.shared.propertyfinder.ae/media/images/listing/8QWBHM6DEP2EFJ7QXR1DH7B3EG/8839b845-65da-4a0a-b65a-de21ad60cfcf/1312x894.jpg",
+   "https://static.shared.propertyfinder.ae/media/images/listing/8QWBHM6DEP2EFJ7QXR1DH7B3EG/9330e7b3-e39a-41ba-997a-356d2335d627/1312x894.jpg"
+  ],
+  "thumb": "https://static.shared.propertyfinder.ae/media/images/listing/8QWBHM6DEP2EFJ7QXR1DH7B3EG/2ed0e94c-ed51-41ce-b9b9-f53338e4bbb8/668x452.jpg"
  },
  {
   "slug": "springs-15-3-bed-villa-rent",
