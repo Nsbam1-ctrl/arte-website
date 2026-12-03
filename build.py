@@ -193,7 +193,7 @@ def page(path, title, desc, body, active="", jsonld=None, og_img=""):
     og_img = og_img or S["domain"] + "/img/og-image.jpg"
     orn = f' · RERA ORN {e(S["orn"])}' if S["orn"] else ""
     areas_links = "".join(f'<a href="area-{a["slug"]}.html">{e(a["name"])}</a>' for a in A[:5])
-    full_title = title if "ARTÉ" in title else f"{title} | ARTÉ Properties"
+    full_title = title if ("ARTÉ" in title or len(title) > 42) else f"{title} | ARTÉ Properties"  # keep titles near 60 chars
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full_title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{e(canon)}">
@@ -256,6 +256,7 @@ def card(l):
 
 # ---------- pages ----------
 pages = {}
+SEEN_T = set()
 
 why = [("360° service", "Buying, selling, leasing and management under one roof, from first viewing to handover and beyond."),
        ("Personal attention", "A named adviser who learns what you want and only shows you homes that fit."),
@@ -380,7 +381,10 @@ for l in L:
 <p class="mute">Leave your details and an adviser will reply the same day.</p>
 <a class="btn ghost" style="width:100%;margin-bottom:16px" href="{wa_link(msg)}" target="_blank" rel="noopener">Ask on WhatsApp</a>{enq}</aside></div></div></section>
 {f'<section class="band alt"><div class="wrap"><h2>You may also like</h2><div class="grid" style="margin-top:20px">{"".join(card(x) for x in similar)}</div></div></section>' if similar else ""}'''
-    desc = f'{l["title"]} at {l["building"]}, {l["area"]}. {(aed(l["price"]) if l["price"] else "Price on request")}. {l["summary"]}'[:300]
+    desc = f'{l["title"]} at {l["building"]}, {l["area"]}. {(aed(l["price"]) if l["price"] else "Price on request")}. {l["summary"]}'
+    if len(desc) > 155:  # meta description under ~155 chars: end on a full sentence when one fits, else on a word
+        cut = desc[:156]; dot = cut.rfind(". ")
+        desc = cut[:dot + 1] if dot >= 80 else cut.rsplit(" ", 1)[0].rstrip(",;:-") + "…"
     url = S["domain"] + "/property-" + l["slug"]
     ld = {"@context": "https://schema.org", "@type": "RealEstateListing", "name": l["title"], "url": url, "description": l["summary"],
           "image": (l.get("images") or [])[:6], "datePosted": "2026-11-24",
@@ -393,6 +397,8 @@ for l in L:
                          "seller": {"@type": "RealEstateAgent", "name": S["brand"], "url": S["domain"]}}} if l["price"] else {})}
     btxt = (f'{l["beds"]}-bed ' if l.get("beds") else "") + l["type"].lower()
     seo_t = f'{btxt[:1].upper()}{btxt[1:]} {"off-plan" if l["stage"]=="offplan" else ("for rent" if l["status"]=="rent" else "for sale")} in {l["building"]}, {l["area"]}'
+    if seo_t in SEEN_T: seo_t += f' ({l["highlights"][0] if l.get("highlights") else l["slug"]})'
+    SEEN_T.add(seo_t)
     pages[f'property-{l["slug"]}.html'] = page(f'property-{l["slug"]}.html', seo_t, desc, body, "listings.html", ld, (l.get("images") or [""])[0])
 
 # guides (SEO buyer guides from data/guides.json)
