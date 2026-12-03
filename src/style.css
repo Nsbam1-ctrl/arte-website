@@ -185,3 +185,10 @@ footer a{text-decoration:none;display:block;padding:4px 0}footer a:hover{color:v
 .sig-band .card{background:#0f1214;border-color:rgba(214,194,160,.18)}
 .cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;background:#101417;color:#e9e4da;border:1px solid rgba(233,228,218,.18);padding:18px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 12px 40px rgba(0,0,0,.45)}
 .cookie p{margin:0;font-size:14px;line-height:1.5;flex:1 1 260px}.cookie a{color:inherit;text-decoration:underline}.cookie div{display:flex;gap:10px}
+
+/* buyer guides */
+.guide .tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.guide .tw table{width:100%;min-width:520px}
+.guide h2{margin-top:40px}
+.guide h3{margin-top:24px}
+details.panel summary{cursor:pointer}

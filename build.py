@@ -10,6 +10,7 @@ OUT = ROOT / "site"
 S = json.loads((ROOT / "data/site.json").read_text())
 L = json.loads((ROOT / "data/listings.json").read_text())
 A = json.loads((ROOT / "data/areas.json").read_text())
+G = json.loads((ROOT / "data/guides.json").read_text()) if (ROOT / "data/guides.json").exists() else []
 AREA = {a["slug"]: a for a in A}
 import datetime
 TODAY = datetime.date.today().isoformat()
@@ -394,10 +395,33 @@ for l in L:
     seo_t = f'{btxt[:1].upper()}{btxt[1:]} {"off-plan" if l["stage"]=="offplan" else ("for rent" if l["status"]=="rent" else "for sale")} in {l["building"]}, {l["area"]}'
     pages[f'property-{l["slug"]}.html'] = page(f'property-{l["slug"]}.html', seo_t, desc, body, "listings.html", ld, (l.get("images") or [""])[0])
 
+# guides (SEO buyer guides from data/guides.json)
+GUIDES_BAND = (f'<section class="band alt"><div class="wrap"><p class="kicker">Buyer guides</p><h2>Before you buy</h2><ul class="ticks" style="margin-top:16px">'
+    + "".join(f'<li><a href="guide-{g["slug"]}.html">{e(g["h1"])}</a></li>' for g in G) + '</ul></div></section>') if G else ""
+for g in G:
+    canon_g = S["domain"] + "/guide-" + g["slug"]
+    faq_html = "".join(f'<details class="panel" style="margin-top:12px"><summary><b>{e(f["q"])}</b></summary><p style="margin:12px 0 0">{e(f["a"])}</p></details>' for f in g["faq"])
+    ga = AREA.get(g.get("area"))
+    rel = (f'<p>Read our <a href="area-{ga["slug"]}.html">{e(ga["name"])} area guide</a> or see all <a href="listings.html?stage=offplan">off-plan launches</a>.</p>') if ga else '<p>See all <a href="listings.html?stage=offplan">off-plan launches</a>.</p>'
+    upd = datetime.date.fromisoformat(g["updated"])
+    gbody = f'''<section class="band"><div class="wrap split"><article style="min-width:0">
+<p class="crumbs"><a href="index.html">Home</a> / <a href="areas.html">Guides</a> / {e(g["crumb"])}</p><h1>{e(g["h1"])}</h1>
+<p class="lead" style="color:var(--ink)">{e(g["lead"])}</p><p class="small mute">Updated {upd.day} {upd.strftime("%B %Y")} · ARTÉ Properties</p>
+<div class="guide">{g["body"].replace("<table>", '<div class="tw"><table>').replace("</table>", "</table></div>")}</div>{rel}
+<h2 style="margin-top:40px">Questions UK buyers ask</h2>{faq_html}
+<p class="small mute" style="margin-top:24px">This guide is general information, not legal, tax or financial advice. Figures are dated and change; no return, visa or mortgage approval is guaranteed.</p></article>
+<aside class="panel sticky"><h2 style="font-size:28px">Buying from the UK?</h2><p class="mute">Tell us your budget and timing and an adviser will reply the same working day, by WhatsApp or email.</p>
+<a class="btn" href="{wa_link("Hello ARTÉ Properties, I am in the UK and would like advice on buying off-plan in Dubai.")}" target="_blank" rel="noopener">Message us on WhatsApp</a>
+<div style="margin-top:20px">{form("enquiry", contact_fields() + fld("message","Budget and timing","textarea",False,ph="e.g. AED 2-3M, completing 2029"), "Send", {"property": "Guide: " + g["crumb"]})}</div></aside></div></section>'''
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in g["faq"]]}
+    art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["desc"], "dateModified": g["updated"], "mainEntityOfPage": canon_g,
+              "author": {"@id": S["domain"] + "/#agency"}, "publisher": {"@id": S["domain"] + "/#agency"}, "image": S["domain"] + "/img/og-image.jpg"}
+    pages[f'guide-{g["slug"]}.html'] = page(f'guide-{g["slug"]}.html', g["title"], g["desc"], gbody, "areas.html", [art_ld, faq_ld])
+
 # areas
 areas_body = f'''<section class="band"><div class="wrap"><p class="crumbs"><a href="index.html">Home</a> / Area guides</p><h1>Dubai area guides</h1>
 <p class="lead">What it is like to live in each community, who it suits, and what homes are selling for, using the latest Dubai Land Department figures where we have them.</p>
-<div class="grid" style="margin-top:30px">{"".join(area_card(a) for a in A)}</div></div></section>'''
+<div class="grid" style="margin-top:30px">{"".join(area_card(a) for a in A)}</div></div></section>{GUIDES_BAND}'''
 pages["areas.html"] = page("areas.html", "Dubai area guides", "Guides to Downtown Dubai, Business Bay, Dubai Creek Harbour, Dubai Hills Estate, The Springs and Dubai Marina: lifestyle, prices and who each community suits.", areas_body, "areas.html")
 
 for a in A:
@@ -418,7 +442,7 @@ for a in A:
 <p class="crumbs"><a href="index.html">Home</a> / <a href="areas.html">Area guides</a> / {e(a["name"])}</p><h1>{e(a["name"])}</h1><p class="lead">{e(a["line"])}</p></div></section>
 <section class="band"><div class="wrap split"><div><p class="lead" style="color:var(--ink)">{e(a["intro"])}</p>
 <h3 style="margin-top:28px">Living here</h3><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in a["living"])}</ul>
-<h3 style="margin-top:28px">Who it suits</h3><p>{e(a["buyers"])}</p>{stats}</div>
+<h3 style="margin-top:28px">Who it suits</h3><p>{e(a["buyers"])}</p>{stats}{"".join(f'<p style="margin-top:24px"><a href="guide-{g["slug"]}.html">{e(g["h1"])}</a></p>' for g in G if g.get("area")==a["slug"])}</div>
 <aside class="panel sticky"><h2 style="font-size:28px">Buying or selling in {e(a["name"])}?</h2><p class="mute">Tell us what you need and an adviser who knows the community will be in touch.</p>
 {form("area-enquiry", contact_fields() + fld("intent","I would like to",opts=[("Buy","Buy"),("Sell","Sell"),("Rent","Rent"),("Rent out","Rent out"),("Invest off-plan","Invest off-plan")]), "Send", {"area": a["name"]})}</aside></div></section>{listing_sec}'''
     pages[f'area-{a["slug"]}.html'] = page(f'area-{a["slug"]}.html', f'{a["name"]} area guide', f'{a["name"]}: {a["line"]} Lifestyle, prices and who it suits, from ARTÉ Properties.', body, "areas.html")
