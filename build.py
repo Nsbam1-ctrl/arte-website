@@ -366,6 +366,7 @@ for l in L:
     enq = form("enquiry", contact_fields() + fld("message", "Message", "textarea", False, ph="Preferred viewing times, questions, budget"),
                "Send enquiry" if l["stage"] != "offplan" else "Request brochure and payment plan", {"property": f'{l["building"]}, {l["area"]} ({l["slug"]})'}, brochure)
     area_link = f'<p><a href="area-{a["slug"]}.html">Read our {e(a["name"])} area guide</a></p>' if a else ""
+    area_link += "".join(f'<p><a href="guide-{g["slug"]}.html">{e(g["h1"])}</a></p>' for g in G if g.get("listing") == l["slug"])
     similar = [x for x in L if x["slug"] != l["slug"] and (x["area"] == l["area"] or x["stage"] == l["stage"])][:3]
     body = f'''<section class="band"><div class="wrap">
 <p class="crumbs"><a href="index.html">Home</a> / <a href="listings.html">Properties</a> / {e(l["building"])}</p>
@@ -408,16 +409,19 @@ for g in G:
     canon_g = S["domain"] + "/guide-" + g["slug"]
     faq_html = "".join(f'<details class="panel" style="margin-top:12px"><summary><b>{e(f["q"])}</b></summary><p style="margin:12px 0 0">{e(f["a"])}</p></details>' for f in g["faq"])
     ga = AREA.get(g.get("area"))
-    rel = (f'<p>Read our <a href="area-{ga["slug"]}.html">{e(ga["name"])} area guide</a> or see all <a href="listings.html?stage=offplan">off-plan launches</a>.</p>') if ga else '<p>See all <a href="listings.html?stage=offplan">off-plan launches</a>.</p>'
+    lst = next((x for x in L if x["slug"] == g.get("listing")), None)
+    rel = (f'<p>See the <a href="property-{lst["slug"]}.html">{e(lst["title"])} listing</a> for photos and the enquiry form.</p>' if lst else "")
+    rel += "".join(f'<p><a href="guide-{x["slug"]}.html">{e(x["h1"])}</a></p>' for x in G if x["slug"] in g.get("related", []))
+    rel += (f'<p>Read our <a href="area-{ga["slug"]}.html">{e(ga["name"])} area guide</a> or see all <a href="listings.html?stage=offplan">off-plan launches</a>.</p>') if ga else '<p>See all <a href="listings.html?stage=offplan">off-plan launches</a>.</p>'
     upd = datetime.date.fromisoformat(g["updated"])
     gbody = f'''<section class="band"><div class="wrap split"><article style="min-width:0">
 <p class="crumbs"><a href="index.html">Home</a> / <a href="areas.html">Guides</a> / {e(g["crumb"])}</p><h1>{e(g["h1"])}</h1>
 <p class="lead" style="color:var(--ink)">{e(g["lead"])}</p><p class="small mute">Updated {upd.day} {upd.strftime("%B %Y")} · ARTÉ Properties</p>
 <div class="guide">{g["body"].replace("<table>", '<div class="tw"><table>').replace("</table>", "</table></div>")}</div>{rel}
-<h2 style="margin-top:40px">Questions UK buyers ask</h2>{faq_html}
+<h2 style="margin-top:40px">{e(g.get("faq_heading", "Questions UK buyers ask"))}</h2>{faq_html}
 <p class="small mute" style="margin-top:24px">This guide is general information, not legal, tax or financial advice. Figures are dated and change; no return, visa or mortgage approval is guaranteed.</p></article>
-<aside class="panel sticky"><h2 style="font-size:28px">Buying from the UK?</h2><p class="mute">Tell us your budget and timing and an adviser will reply the same working day, by WhatsApp or email.</p>
-<a class="btn" href="{wa_link("Hello ARTÉ Properties, I am in the UK and would like advice on buying off-plan in Dubai.")}" target="_blank" rel="noopener">Message us on WhatsApp</a>
+<aside class="panel sticky"><h2 style="font-size:28px">{e(g.get("aside_title", "Buying from the UK?"))}</h2><p class="mute">{e(g.get("aside_text", "Tell us your budget and timing and an adviser will reply the same working day, by WhatsApp or email."))}</p>
+<a class="btn" href="{wa_link(g.get("wa_msg", "Hello ARTÉ Properties, I am in the UK and would like advice on buying off-plan in Dubai."))}" target="_blank" rel="noopener">Message us on WhatsApp</a>
 <div style="margin-top:20px">{form("enquiry", contact_fields() + fld("message","Budget and timing","textarea",False,ph="e.g. AED 2-3M, completing 2029"), "Send", {"property": "Guide: " + g["crumb"]})}</div></aside></div></section>'''
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in g["faq"]]}
     art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["desc"], "dateModified": g["updated"], "mainEntityOfPage": canon_g,
@@ -505,7 +509,7 @@ shutil.copy(ROOT / "src/app.js", OUT / "app.js")
 shutil.copytree(ROOT / "src/img", OUT / "img")
 (OUT / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#101417"/><text x="32" y="44" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#d6c2a0">A</text><rect x="18" y="50" width="28" height="2" fill="#e2725b"/></svg>')
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {S['domain']}/sitemap.xml\n")
-urls = "".join(f"<url><loc>{S['domain']}/{'' if n=='index.html' else n.replace('.html','')}</loc><lastmod>{TODAY}</lastmod><priority>{'1.0' if n=='index.html' else ('0.8' if n.startswith(('property-','listings','area')) else '0.5')}</priority></url>" for n in pages if n not in ("404.html",))
+urls = "".join(f"<url><loc>{S['domain']}/{'' if n=='index.html' else n.replace('.html','')}</loc><lastmod>{TODAY}</lastmod><priority>{'1.0' if n=='index.html' else ('0.8' if n.startswith(('property-','listings','area')) else ('0.7' if n.startswith('guide-') else '0.5'))}</priority></url>" for n in pages if n not in ("404.html",))
 (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
 # old Wix URLs -> new pages (Netlify)
 (OUT / "_redirects").write_text("""/about-1            /about           301
