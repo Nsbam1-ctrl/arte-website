@@ -1,5 +1,46 @@
 [
  {
+  "slug": "springs-15-3-bed-sale-181506810",
+  "pf_id": "181506810",
+  "source": "propertyfinder",
+  "status": "sale",
+  "stage": "ready",
+  "title": "Three-bedroom villa in Springs 15",
+  "building": "Springs 15",
+  "area": "The Springs",
+  "area_slug": "the-springs",
+  "type": "Villa",
+  "beds": 3,
+  "baths": 4,
+  "sqft": 2747,
+  "price": 6500000,
+  "furnished": false,
+  "highlights": [
+   "Private Pool and Landscaped Garden",
+   "Spacious Home"
+  ],
+  "amenities": [
+   "Maids Room",
+   "Kitchen Appliances",
+   "Covered Parking",
+   "Central A/C",
+   "Built in Wardrobes",
+   "Barbecue Area",
+   "Balcony",
+   "Private Pool",
+   "Private Garden",
+   "Pets Allowed"
+  ],
+  "summary": "Arte Properties proudly presents this elegant and beautifully maintained 3-bedroom villa for sale in the highly sought-after Springs 15 community — offering the perfect combination of luxury, comfort, and family-friendly living. Property Features: Bedrooms: 3 spacious bedrooms, including a master suite with an ensuite bathroom Bathrooms: 4 well-appointed bathrooms featuring modern finishes Private Pool: Enjoy a refre",
+  "permit": "",
+  "images": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/7H8Z84R9EW8BE39ZFQ4Y4XB0HW/d0f60706-030a-49bd-858c-db0b72a92fec/1312x894.jpg",
+   "https://static.shared.propertyfinder.ae/media/images/listing/7H8Z84R9EW8BE39ZFQ4Y4XB0HW/116aedf7-41c0-49f9-89e7-81b513380f79/1312x894.jpg",
+   "https://static.shared.propertyfinder.ae/media/images/listing/7H8Z84R9EW8BE39ZFQ4Y4XB0HW/20e3df85-3974-475d-b40b-4f15764d9e15/1312x894.jpg"
+  ],
+  "thumb": "https://static.shared.propertyfinder.ae/media/images/listing/7H8Z84R9EW8BE39ZFQ4Y4XB0HW/d0f60706-030a-49bd-858c-db0b72a92fec/668x452.jpg"
+ },
+ {
   "slug": "azure-dubai-marina-4-bed-duplex",
   "pf_id": "175552687",
   "source": "propertyfinder",
