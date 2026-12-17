@@ -396,8 +396,10 @@ for l in L:
           **({"offers": {"@type": "Offer", "price": l["price"], "priceCurrency": "AED", "availability": "https://schema.org/InStock",
                          "businessFunction": "http://purl.org/goodrelations/v1#" + ("LeaseOut" if l["status"] == "rent" else "Sell"),
                          "seller": {"@type": "RealEstateAgent", "name": S["brand"], "url": S["domain"]}}} if l["price"] else {})}
-    btxt = (f'{l["beds"]}-bed ' if l.get("beds") else "") + l["type"].lower()
+    btxt = ((f'{l["beds"]} to {l["beds_max"]} bed ' if l.get("beds_max") else f'{l["beds"]}-bed ') if l.get("beds") else "") + l["type"].lower() + ("s" if l.get("beds_max") else "")
     seo_t = f'{btxt[:1].upper()}{btxt[1:]} {"off-plan" if l["stage"]=="offplan" else ("for rent" if l["status"]=="rent" else "for sale")} in {l["building"]}, {l["area"]}'
+    if l["stage"] == "offplan" and l.get("source") == "reelly":  # developer launches: buyers search the project name first
+        seo_t = f'{l["building"]}, {l["area"]}: off-plan {l["type"].lower()}s'
     if seo_t in SEEN_T: seo_t += f' ({l["highlights"][0] if l.get("highlights") else l["slug"]})'
     SEEN_T.add(seo_t)
     pages[f'property-{l["slug"]}.html'] = page(f'property-{l["slug"]}.html', seo_t, desc, body, "listings.html", ld, (l.get("images") or [""])[0])
@@ -517,6 +519,10 @@ urls = "".join(f"<url><loc>{S['domain']}/{'' if n=='index.html' else n.replace('
 /list-of-properties /listings        301
 /completed-properties /listings?stage=sale 301
 /offplan-properties /listings?stage=offplan 301
+/offplan            /listings?stage=offplan 301
+/jlbb               /area-business-bay 301
+/property-avenue-residence-4-2-bed-rent /listings?stage=rent 301
+/property-jebel-ali-village-townhouses-3-bed-rent-180932019 /property-jebel-ali-village-3-bed-townhouse-rent 301
 """)
 
 print(f"Built {len(pages)} pages into {OUT}")

@@ -71,18 +71,6 @@
   "area": "The Springs",
   "area_slug": "the-springs"
  },
- "175552295": {
-  "slug": "jebel-ali-village-3-bed-townhouse-rent",
-  "title": "Three-bedroom townhouse with private pool",
-  "summary": "A spacious 2,562 sq ft three-bedroom townhouse in Jebel Ali Village with a maid's room, private pool, large open-plan living and dining area, and room outside for the family.",
-  "highlights": [
-   "Massive layout",
-   "Private pool",
-   "Vacant now"
-  ],
-  "area": "Jebel Ali Village",
-  "area_slug": ""
- },
  "175555892": {
   "slug": "15-northside-2-bed-rent",
   "title": "Two-bedroom with Burj Khalifa view",
@@ -142,5 +130,26 @@
   ],
   "area": "Al Barsha 1",
   "area_slug": ""
+ },
+ "180932019": {
+  "slug": "jebel-ali-village-3-bed-townhouse-rent",
+  "title": "Three-bedroom townhouse with private pool",
+  "summary": "A spacious 2,562 sq ft three-bedroom townhouse in Jebel Ali Village with a maid's room, private pool, large open-plan living and dining area, and room outside for the family.",
+  "highlights": [
+   "Massive layout",
+   "Private pool",
+   "Vacant now"
+  ],
+  "area": "Jebel Ali Village",
+  "area_slug": ""
+ },
+ "181506810": {
+  "title": "Three-bedroom villa with private pool",
+  "summary": "A well-maintained three-bedroom villa in Springs 15 with a private pool and landscaped garden, a maid's room, four bathrooms and covered parking, in the Emirates Living community.",
+  "highlights": [
+   "Private pool and landscaped garden",
+   "Maid's room",
+   "Covered parking"
+  ]
  }
 }

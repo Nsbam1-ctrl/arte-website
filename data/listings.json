@@ -5,7 +5,7 @@
   "source": "propertyfinder",
   "status": "sale",
   "stage": "ready",
-  "title": "Three-bedroom villa in Springs 15",
+  "title": "Three-bedroom villa with private pool",
   "building": "Springs 15",
   "area": "The Springs",
   "area_slug": "the-springs",
@@ -16,8 +16,9 @@
   "price": 6500000,
   "furnished": false,
   "highlights": [
-   "Private Pool and Landscaped Garden",
-   "Spacious Home"
+   "Private pool and landscaped garden",
+   "Maid's room",
+   "Covered parking"
   ],
   "amenities": [
    "Maids Room",
@@ -31,7 +32,7 @@
    "Private Garden",
    "Pets Allowed"
   ],
-  "summary": "Arte Properties proudly presents this elegant and beautifully maintained 3-bedroom villa for sale in the highly sought-after Springs 15 community — offering the perfect combination of luxury, comfort, and family-friendly living. Property Features: Bedrooms: 3 spacious bedrooms, including a master suite with an ensuite bathroom Bathrooms: 4 well-appointed bathrooms featuring modern finishes Private Pool: Enjoy a refre",
+  "summary": "A well-maintained three-bedroom villa in Springs 15 with a private pool and landscaped garden, a maid's room, four bathrooms and covered parking, in the Emirates Living community.",
   "permit": "",
   "images": [
    "https://static.shared.propertyfinder.ae/media/images/listing/7H8Z84R9EW8BE39ZFQ4Y4XB0HW/d0f60706-030a-49bd-858c-db0b72a92fec/1312x894.jpg",
@@ -419,12 +420,12 @@
   "thumb": "https://static.shared.propertyfinder.ae/media/images/listing/862S9K3N8VVG11M0N134JTWAJ0/4049ed24-9a94-4803-bd64-a6a3a8a09349/668x452.jpg"
  },
  {
-  "slug": "jebel-ali-village-townhouses-3-bed-rent-180932019",
+  "slug": "jebel-ali-village-3-bed-townhouse-rent",
   "pf_id": "180932019",
   "source": "propertyfinder",
   "status": "rent",
   "stage": "ready",
-  "title": "Three-bedroom townhouse in Jebel Ali Village Townhouses",
+  "title": "Three-bedroom townhouse with private pool",
   "building": "Jebel Ali Village Townhouses",
   "area": "Jebel Ali Village",
   "area_slug": "",
@@ -435,9 +436,9 @@
   "price": 285000,
   "furnished": false,
   "highlights": [
-   "Massive Layout",
-   "Vacant Now",
-   "Private Pool"
+   "Massive layout",
+   "Private pool",
+   "Vacant now"
   ],
   "amenities": [
    "Balcony",
@@ -451,7 +452,7 @@
    "Pets Allowed",
    "Shared Pool"
   ],
-  "summary": "A spacious 3-bedroom townhouse for rent in Jebel Ali Village – Townhouses Phase 2. Spanning 2,562 sq. ft., this modern family home offers thoughtful design, elegant interiors, and generous outdoor space — perfect for families seeking comfort and convenience in a well-connected residential community.",
+  "summary": "A spacious 2,562 sq ft three-bedroom townhouse in Jebel Ali Village with a maid's room, private pool, large open-plan living and dining area, and room outside for the family.",
   "permit": "",
   "images": [
    "https://static.shared.propertyfinder.ae/media/images/listing/8QWBHM6DEP2EFJ7QXR1DH7B3EG/2ed0e94c-ed51-41ce-b9b9-f53338e4bbb8/1312x894.jpg",
@@ -543,7 +544,7 @@
   "beds_max": 6,
   "sqft": 1140,
   "price": 4219221,
-  "handover": "September 2027",
+  "handover": "From April 2028",
   "highlights": [
    "Three towers up to 67 floors",
    "Sea and Palm views",

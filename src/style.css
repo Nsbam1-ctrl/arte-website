@@ -114,7 +114,7 @@ ul.ticks li::before{content:"";position:absolute;left:4px;top:17px;width:9px;hei
 .gallery img,.gallery svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;margin:20px 0}
 .facts div{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.facts span{display:block;font-size:12.5px;color:var(--mute)}.facts b{font-weight:600;white-space:nowrap}
+.facts span{display:block;font-size:12.5px;color:var(--mute)}.facts b{font-weight:600;overflow-wrap:break-word}
 .sticky{position:sticky;top:96px}
 .cta-band{background:linear-gradient(120deg,#2a1814,#101417 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 
@@ -189,6 +189,9 @@ footer a{text-decoration:none;display:block;padding:4px 0}footer a:hover{color:v
 /* buyer guides */
 .guide .tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .guide .tw table{width:100%;min-width:520px}
+.guide .tw{margin-bottom:16px}
+.guide td.num .small{white-space:normal}
+.guide td.num{white-space:normal}
 .guide h2{margin-top:40px}
 .guide h3{margin-top:24px}
 details.panel summary{cursor:pointer}
